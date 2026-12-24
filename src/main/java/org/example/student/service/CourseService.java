@@ -3,6 +3,7 @@ package org.example.student.service;
 
 import org.example.student.entity.Course;
 import org.example.student.repository.CourseRepository;
+import org.example.student.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,7 +30,9 @@ public class CourseService {
     // Get course by ID
     public Course getCourseById(Long id) {
         return courseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Course not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Course not found with ID: " + id));
     }
 
     // Update course
@@ -45,7 +48,8 @@ public class CourseService {
 
     // Delete course
     public void deleteCourse(Long id) {
-        courseRepository.deleteById(id);
+        Course existingCourse = getCourseById(id);
+        courseRepository.delete(existingCourse);
     }
 
     // Search course by name

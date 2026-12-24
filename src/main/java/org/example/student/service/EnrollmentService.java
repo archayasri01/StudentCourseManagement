@@ -7,6 +7,7 @@ import org.example.student.entity.Student;
 import org.example.student.repository.CourseRepository;
 import org.example.student.repository.EnrollmentRepository;
 import org.example.student.repository.StudentRepository;
+import org.example.student.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,10 +33,14 @@ public class EnrollmentService {
     public Enrollment enrollStudent(Long studentId, Long courseId) {
 
         Student student = studentRepository.findById(studentId)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Student not found with ID: " + studentId));
 
         Course course = courseRepository.findById(courseId)
-                .orElseThrow(() -> new RuntimeException("Course not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Course not found with ID: " + courseId));
 
         Enrollment enrollment = new Enrollment();
 
@@ -62,6 +67,11 @@ public class EnrollmentService {
 
     // Delete enrollment
     public void deleteEnrollment(Long id) {
-        enrollmentRepository.deleteById(id);
+        Enrollment enrollment = enrollmentRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Enrollment not found with ID: " + id));
+
+        enrollmentRepository.delete(enrollment);
     }
 }

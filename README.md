@@ -57,6 +57,21 @@ The application supports CRUD operations and uses Hibernate/JPA to store and ret
 
 The enrollments table connects students and courses using foreign keys.
 
+## Project Architecture
+
+The application follows a layered architecture:
+
+- Controller Layer – Handles HTTP requests and responses.
+- Service Layer – Contains business logic.
+- Repository Layer – Communicates with the database using Spring Data JPA.
+- Entity Layer – Represents database tables.
+- Exception Layer – Handles application errors and validation exceptions.
+
+## Exception Handling
+
+- 404 Not Found – Resource does not exist.
+- 400 Bad Request – Invalid input or validation failure.
+- 500 Internal Server Error – Unexpected server error.
 ## API Endpoints
 
 ### Students
@@ -106,4 +121,6 @@ http://localhost:8080
 
 ## Author
 
-Student Course Management System
+Archayasri K
+
+GitHub: https://github.com/archayasri01

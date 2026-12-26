@@ -10,7 +10,7 @@ target/
 .env
 .env.*
 !.env.example
-
+application-local.properties
 # Logs
 *.log
 
